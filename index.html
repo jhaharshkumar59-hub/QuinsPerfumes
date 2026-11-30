@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUINS PERFUMES | Curated scents. Timeless impressions.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #FAF2F0;
+      color: #141414;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#141414] selection:text-[#FAF2F0]">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#FAF2F0]/90 backdrop-blur-md border-b border-black/10">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full border border-[#141414] flex items-center justify-center font-serif-brand font-bold text-lg tracking-tighter">
+          QP
+        </span>
+        <div>
+          <span class="font-serif-brand font-semibold tracking-[0.18em] text-base sm:text-lg block leading-none">
+            QUINS PERFUMES
+          </span>
+        </div>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/quins_perfume" target="_blank" rel="noopener"
+           class="text-xs sm:text-sm font-medium text-neutral-700 hover:text-black underline-offset-4 hover:underline">
+          @quins_perfume
+        </a>
+        <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes!%20I%20would%20like%20to%20make%20an%20inquiry."
+           target="_blank" rel="noopener"
+           class="bg-[#141414] text-[#FAF2F0] text-xs sm:text-sm font-medium px-4 py-2 rounded-full hover:bg-neutral-800 transition">
+          Chat Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-4xl mx-auto px-4 pt-12 pb-10 sm:pt-16 sm:pb-14 text-center">
+    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-black/20 bg-white/60 mb-5 shadow-sm">
+      <span class="font-serif-brand text-4xl font-bold tracking-tight">QP</span>
+    </div>
+    <h1 class="font-serif-brand text-4xl sm:text-6xl font-semibold tracking-[0.14em] uppercase text-[#141414]">
+      QUINS PERFUMES
+    </h1>
+    <p class="font-serif-brand italic text-xl sm:text-2xl text-neutral-700 mt-2">
+      Curated scents. Timeless impressions.
+    </p>
+    <p class="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto mt-4 leading-relaxed">
+      Authentic designer fragrances, rich Arabian ouds, and long-lasting perfume oils. Browse our collection and order directly on WhatsApp for fast nationwide delivery across Nigeria.
+    </p>
+    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+      <a href="#catalog"
+         class="bg-[#141414] text-[#FAF2F0] px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-neutral-800 transition">
+        Explore Scents
+      </a>
+      <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes!%20Please%20share%20your%20available%20scents%20and%20delivery%20rates."
+         target="_blank" rel="noopener"
+         class="border border-[#141414] text-[#141414] px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-black/5 transition">
+        WhatsApp: 0703 436 7246
+      </a>
+    </div>
+  </section>
+
+  <!-- Trust Highlights -->
+  <section class="border-y border-black/10 bg-white/50">
+    <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs sm:text-sm">
+      <div>
+        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">Authenticity Guaranteed</span>
+        <span class="font-medium">100% Original Sprays &amp; Concentrated Oils</span>
+      </div>
+      <div>
+        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">Nationwide Dispatch</span>
+        <span class="font-medium">Swift Delivery Across Nigeria</span>
+      </div>
+      <div>
+        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">Personal Curation</span>
+        <span class="font-medium">Need a Scent Recommendation? Chat With Us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <main id="catalog" class="max-w-5xl mx-auto px-4 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="font-serif-brand text-3xl sm:text-4xl font-semibold">Signature Collection</h2>
+        <p class="text-sm text-neutral-600 mt-1">Tap any scent to place your order directly on WhatsApp.</p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div id="filter-buttons" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn bg-[#141414] text-[#FAF2F0] px-4 py-1.5 rounded-full text-xs font-medium transition">All</button>
+        <button data-filter="women" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Women</button>
+        <button data-filter="men" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Men</button>
+        <button data-filter="arabian" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Arabian / Oud</button>
+        <button data-filter="oils" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Perfume Oils</button>
+      </div>
+    </div>
+
+    <!-- Perfume Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards rendered automatically from the products array below -->
+    </div>
+  </main>
+
+  <!-- Custom Scent / Gift Box Banner -->
+  <section class="max-w-5xl mx-auto px-4 pb-14">
+    <div class="bg-[#141414] text-[#FAF2F0] rounded-2xl p-7 sm:p-10 text-center">
+      <h3 class="font-serif-brand text-2xl sm:text-3xl font-semibold">Looking for a Specific Perfume or Gift Set?</h3>
+      <p class="text-sm text-neutral-300 max-w-lg mx-auto mt-2">
+        Send us the name of any designer or Arabian fragrance on WhatsApp and we will confirm availability and pricing right away.
+      </p>
+      <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes!%20I%20am%20looking%20for%20a%20specific%20perfume:"
+         target="_blank" rel="noopener"
+         class="inline-block mt-5 bg-[#FAF2F0] text-[#141414] px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-white transition">
+        Request a Scent on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-black/10 bg-white/40 py-8">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif-brand font-bold tracking-[0.16em] text-lg">QUINS PERFUMES</p>
+        <p class="font-serif-brand italic text-sm text-neutral-600">Curated scents. Timeless impressions.</p>
+      </div>
+      <div class="text-sm space-y-1">
+        <p>
+          Instagram:
+          <a href="https://instagram.com/quins_perfume" target="_blank" rel="noopener" class="font-semibold underline">
+            @quins_perfume
+          </a>
+        </p>
+        <p>
+          WhatsApp:
+          <a href="https://wa.me/2347034367246" target="_blank" rel="noopener" class="font-semibold underline">
+            0703 436 7246
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EDIT YOUR FRIEND'S PERFUME CATALOG HERE
+    // Swap sample items, Naira prices, sizes, and image URLs anytime!
+    // =========================================================================
+    const WHATSAPP_NUMBER = "2347034367246";
+
+    const products = [
+      {
+        name: "Lattafa Khamrah",
+        category: "arabian",
+        categoryLabel: "Arabian / Unisex",
+        size: "100ml EDP",
+        price: "₦38,000",
+        notes: "Cinnamon, Nutmeg, Dates, Vanilla & Amberwood",
+        badge: "Bestseller",
+        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Club de Nuit Intense Man",
+        category: "men",
+        categoryLabel: "Men",
+        size: "105ml EDT",
+        price: "₦45,000",
+        notes: "Lemon, Pineapple, Birch, Smoky Musk & Ambergris",
+        badge: "Top Rated",
+        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Lattafa Yara (Pink)",
+        category: "women",
+        categoryLabel: "Women",
+        size: "100ml EDP",
+        price: "₦32,000",
+        notes: "Orchid, Heliotrope, Tropical Fruits, Vanilla & Musk",
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Oud Mood Elixir",
+        category: "arabian",
+        categoryLabel: "Arabian / Oud",
+        size: "100ml EDP",
+        price: "₦28,000",
+        notes: "Rose, Saffron, Caramel, Agarwood (Oud) & Incense",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "Baccarat Rouge Inspired Oil",
+        category: "oils",
+        categoryLabel: "Perfume Oil",
+        size: "30ml Concentrated Roll-On",
+        price: "₦12,000",
+        notes: "Saffron, Jasmine, Amberwood & Fir Resin",
+        badge: "Long Lasting",
+        image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        name: "212 VIP Men Inspired",
+        category: "men",
+        categoryLabel: "Men",
+        size: "100ml EDP",
+        price: "₦25,000",
+        notes: "Lime, Passionfruit, Ginger, Vodka & Woody Amber",
+        badge: "",
+        image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const grid = document.getElementById("product-grid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function renderProducts(filter = "all") {
+      const filtered = filter === "all"
+        ? products
+        : products.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(item => {
+        const message = encodeURIComponent(
+          `Hello Quins Perfumes! I'd like to order:\n• Scent: ${item.name} (${item.size})\n• Price: ${item.price}\n\nPlease confirm availability and delivery fee to my location.`
+        );
+        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-black/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
+                <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
+                ${item.badge ? `<span class="absolute top-3 left-3 bg-[#141414] text-[#FAF2F0] text-[11px] font-medium px-3 py-1 rounded-full">${item.badge}</span>` : ""}
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs text-neutral-500 mb-1">
+                  <span>${item.categoryLabel}</span>
+                  <span>${item.size}</span>
+                </div>
+                <h3 class="font-serif-brand text-2xl font-semibold text-[#141414]">${item.name}</h3>
+                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">
+                  <strong class="text-neutral-800">Notes:</strong> ${item.notes}
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-black/5">
+              <span class="text-lg font-bold text-[#141414]">${item.price}</span>
+              <a href="${waLink}" target="_blank" rel="noopener"
+                 class="bg-[#141414] text-[#FAF2F0] text-xs font-medium px-4 py-2.5 rounded-full hover:bg-neutral-800 transition">
+                Order on WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => {
+          b.classList.remove("bg-[#141414]", "text-[#FAF2F0]");
+          b.classList.add("bg-white/80", "text-[#141414]");
+        });
+        btn.classList.remove("bg-white/80", "text-[#141414]");
+        btn.classList.add("bg-[#141414]", "text-[#FAF2F0]");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    renderProducts();
+  </script>
+</body>
+  </html>
+  
