@@ -22,7 +22,7 @@
 
       <div>
         <label class="block text-xs font-medium mb-1">Admin Secret PIN *</label>
-        <input id="adminPin" type="password" required placeholder="Enter PIN (QP2026)"
+        <input id="adminPin" type="password" required placeholder="Enter secret PIN"
                class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
       </div>
 
@@ -140,7 +140,7 @@
         document.getElementById("image").value = "";
       } catch (err) {
         statusMsg.className = "text-xs text-center font-medium text-red-600";
-        statusMsg.textContent = "Failed: Check your Admin Secret PIN (QP2026) or Firestore rules.";
+        statusMsg.textContent = "Failed: Invalid Admin Secret PIN or Firestore rules.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Publish to Website";
@@ -182,5 +182,4 @@
     });
   </script>
 </body>
-          </html>
-          
+</html>
