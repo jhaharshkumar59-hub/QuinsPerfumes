@@ -112,7 +112,7 @@
 
     <!-- Product Grid -->
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards rendered automatically from the products array below -->
+      <div class="col-span-full text-center py-10 text-sm text-neutral-500">Loading signature scents...</div>
     </div>
   </main>
 
@@ -162,83 +162,57 @@
     </div>
   </footer>
 
-  <script>
-    const WHATSAPP_NUMBER = "2347034367246";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const products = [
-      {
-        name: "Eclaire All Over Body Spray",
-        category: "sprays",
-        categoryLabel: "Body Spray",
-        size: "All-Over Spray",
-        price: "Ask for Price",
-        notes: "Sweet, creamy, warm all-over body fragrance",
-        badge: "Body Spray",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Lattafa",
-        category: "unisex",
-        categoryLabel: "Unisex / Signature",
-        size: "Perfume Bottle",
-        price: "₦44,000",
-        notes: "Rich signature scent — tap WhatsApp to confirm edition & availability",
-        badge: "₦44,000",
-        image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Afnan",
-        category: "unisex",
-        categoryLabel: "Signature Fragrance",
-        size: "Perfume Bottle",
-        price: "₦58,000",
-        notes: "Bold, long-lasting fragrance — tap WhatsApp to confirm edition",
-        badge: "₦58,000",
-        image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Rayhaan Perfumes",
-        category: "unisex",
-        categoryLabel: "Signature Scent",
-        size: "Perfume Bottle",
-        price: "Ask for Price",
-        notes: "Handpicked luxury bottle — tap WhatsApp for current selection & price",
-        badge: "Featured",
-        image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        name: "Club de Nuit & 9pm Spotlight",
-        category: "unisex",
-        categoryLabel: "Signature / Combos",
-        size: "Singles & Combos",
-        price: "Ask for Price",
-        notes: "Popular statement bottles & masculine combos featured on @quinsperfumes",
-        badge: "Trending",
-        image: "https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=600&q=80"
-      }
-    ];
+    const firebaseConfig = {
+      apiKey: "AIzaSyCO3_ub7U3jFDI9VwF1bMp_zCpbCm2MPO4",
+      authDomain: "quinsperfumes.firebaseapp.com",
+      projectId: "quinsperfumes",
+      storageBucket: "quinsperfumes.firebasestorage.app",
+      messagingSenderId: "68314788779",
+      appId: "1:68314788779:web:8c5a7bf74e9343604598ee",
+      measurementId: "G-DJZ5Y2JD50"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const WHATSAPP_NUMBER = "2347034367246";
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80";
+
+    const categoryLabels = {
+      unisex: "Unisex & Signature",
+      sprays: "Body Spray",
+      skincare: "Skincare"
+    };
+
+    let allProducts = [];
+    let currentFilter = "all";
 
     const grid = document.getElementById("product-grid");
     const filterBtns = document.querySelectorAll(".filter-btn");
 
-    function renderProducts(filter = "all") {
-      const filtered = filter === "all"
-        ? products
-        : products.filter(p => p.category === filter);
+    function renderProducts() {
+      const filtered = currentFilter === "all"
+        ? allProducts
+        : allProducts.filter(p => p.category === currentFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full bg-white/80 rounded-2xl border border-black/10 p-8 text-center">
-            <p class="font-serif-brand text-2xl font-semibold">Skincare &amp; Special Drops via WhatsApp</p>
-            <p class="text-sm text-neutral-600 mt-1">Message Elizabeth directly on WhatsApp for current skincare and restock items.</p>
+            <p class="font-serif-brand text-2xl font-semibold">No items listed here yet</p>
+            <p class="text-sm text-neutral-600 mt-1">Message Elizabeth on WhatsApp to check available stock.</p>
           </div>
         `;
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
+        const priceText = item.price ? item.price : "Ask for Price";
+        const sizeText = item.size || "Signature Bottle";
         const message = encodeURIComponent(
-          `Hello Quins Perfumes! I'd like to inquire/order:\n• Item: ${item.name} (${item.size})\n• Listed Price: ${item.price}\n\nPlease share availability and waybill/shipping details.`
+          `Hello Quins Perfumes! I'd like to inquire/order:\n• Item: ${item.name} (${sizeText})\n• Listed Price: ${priceText}\n\nPlease share availability and waybill/shipping details.`
         );
         const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
@@ -246,22 +220,22 @@
           <div class="bg-white rounded-2xl border border-black/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
             <div>
               <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
-                <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
+                <img src="${item.image || FALLBACK_IMG}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
                 ${item.badge ? `<span class="absolute top-3 left-3 bg-[#141414] text-[#FAF2F0] text-[11px] font-medium px-3 py-1 rounded-full">${item.badge}</span>` : ""}
               </div>
               <div class="p-5">
                 <div class="flex items-center justify-between text-xs text-neutral-500 mb-1">
-                  <span>${item.categoryLabel}</span>
-                  <span>${item.size}</span>
+                  <span>${categoryLabels[item.category] || "Signature"}</span>
+                  <span>${sizeText}</span>
                 </div>
                 <h3 class="font-serif-brand text-2xl font-semibold text-[#141414]">${item.name}</h3>
                 <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                  <strong class="text-neutral-800">Details:</strong> ${item.notes}
+                  ${item.notes || "Curated fragrance — tap WhatsApp for full notes & availability."}
                 </p>
               </div>
             </div>
             <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-black/5">
-              <span class="text-base sm:text-lg font-bold text-[#141414]">${item.price}</span>
+              <span class="text-base sm:text-lg font-bold text-[#141414]">${priceText}</span>
               <a href="${waLink}" target="_blank" rel="noopener"
                  class="bg-[#141414] text-[#FAF2F0] text-xs font-medium px-4 py-2.5 rounded-full hover:bg-neutral-800 transition">
                 Order on WhatsApp
@@ -280,11 +254,19 @@
         });
         btn.classList.remove("bg-white/80", "text-[#141414]");
         btn.classList.add("bg-[#141414]", "text-[#FAF2F0]");
-        renderProducts(btn.dataset.filter);
+        currentFilter = btn.dataset.filter;
+        renderProducts();
       });
     });
 
-    renderProducts();
+    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderProducts();
+    }, (error) => {
+      console.error(error);
+      grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-red-600">Could not load products. Make sure Firestore Database is created.</div>`;
+    });
   </script>
 </body>
   </html>
