@@ -11,7 +11,7 @@
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-2xl font-bold tracking-wide">QUINS PERFUMES</h1>
-        <p class="text-xs text-neutral-600">Add, edit details & prices, or delete items</p>
+        <p class="text-xs text-neutral-600">Add, edit details &amp; prices, or delete items</p>
       </div>
       <a href="index.html" class="text-xs underline font-medium">Live Store →</a>
     </div>
@@ -61,11 +61,11 @@
         </div>
       </div>
 
-      <input id="topNotes" type="text" placeholder="Top Notes (e.g. Ginger, Cinnamon, Cardamom)"
+      <input id="topNotes" type="text" placeholder="Top Notes"
              class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
-      <input id="middleNotes" type="text" placeholder="Middle Notes (e.g. Praline, Candied Fruits)"
+      <input id="middleNotes" type="text" placeholder="Middle Notes"
              class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
-      <input id="baseNotes" type="text" placeholder="Base Notes (e.g. Coffee, Vanilla, Tonka Bean)"
+      <input id="baseNotes" type="text" placeholder="Base Notes"
              class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
 
       <textarea id="description" rows="2" placeholder="Description..."
@@ -202,26 +202,35 @@
                 ${it.image ? `<img src="${it.image}" alt="" class="w-10 h-10 rounded-lg object-cover" />` : ""}
                 <div>
                   <p class="font-semibold text-sm">${it.name || ""}</p>
-                  <p class="text-[11px] text-neutral-500">${it.price || ""} • ${it.size || ""} ${it.concentration || ""}</p>
+                  <p class="text-[11px] text-neutral-500">${it.size || ""} ${it.concentration || ""} • ${it.category || ""}</p>
                 </div>
               </div>
               <div class="flex gap-1.5">
-                <button type="button" data-id="${d.id}" class="ed-toggle text-xs border px-2.5 py-1 rounded-full">Edit</button>
+                <button type="button" data-id="${d.id}" class="ed-toggle text-xs border border-black/20 px-2.5 py-1 rounded-full">Edit</button>
                 <button type="button" data-id="${d.id}" class="del-btn text-xs text-red-600 border border-red-200 px-2.5 py-1 rounded-full">Delete</button>
               </div>
             </div>
-            <div id="ed-${d.id}" class="hidden p-3 bg-neutral-50 rounded-xl border space-y-2 text-xs">
-              <input type="text" value="${it.name || ""}" placeholder="Name" class="f-name w-full border rounded-lg px-2.5 py-1.5" />
-              <input type="text" value="${it.price || ""}" placeholder="Price" class="f-price w-full border rounded-lg px-2.5 py-1.5" />
+            <div class="flex items-center gap-2">
+              <input type="text" value="${it.price || ""}" data-id="${d.id}" class="qp-input flex-1 border border-black/20 rounded-lg px-2.5 py-1.5 text-xs" />
+              <button type="button" data-id="${d.id}" class="qp-save text-xs font-medium bg-[#141414] text-[#FAF2F0] px-3 py-1.5 rounded-full">Save Price</button>
+            </div>
+            <div id="ed-${d.id}" class="hidden p-3 bg-[#FAF2F0] rounded-xl border border-black/10 space-y-2 text-xs">
+              <input type="text" value="${it.name || ""}" placeholder="Product Name" class="f-name w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
+              <select class="f-cat w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5">
+                <option value="unisex" ${it.category === "unisex" ? "selected" : ""}>Unisex</option>
+                <option value="womens" ${it.category === "womens" ? "selected" : ""}>Women's Fragrance</option>
+                <option value="sprays" ${it.category === "sprays" ? "selected" : ""}>Body Sprays</option>
+                <option value="skincare" ${it.category === "skincare" ? "selected" : ""}>Skincare</option>
+              </select>
               <div class="grid grid-cols-2 gap-2">
-                <input type="text" value="${it.size || ""}" placeholder="Size" class="f-size border rounded-lg px-2.5 py-1.5" />
-                <input type="text" value="${it.concentration || ""}" placeholder="Concentration" class="f-conc border rounded-lg px-2.5 py-1.5" />
+                <input type="text" value="${it.size || ""}" placeholder="Size" class="f-size bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
+                <input type="text" value="${it.concentration || ""}" placeholder="Concentration" class="f-conc bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
               </div>
-              <input type="text" value="${it.topNotes || ""}" placeholder="Top Notes" class="f-top w-full border rounded-lg px-2.5 py-1.5" />
-              <input type="text" value="${it.middleNotes || ""}" placeholder="Middle Notes" class="f-mid w-full border rounded-lg px-2.5 py-1.5" />
-              <input type="text" value="${it.baseNotes || ""}" placeholder="Base Notes" class="f-base w-full border rounded-lg px-2.5 py-1.5" />
-              <textarea rows="2" placeholder="Description" class="f-desc w-full border rounded-lg px-2.5 py-1.5">${it.description || ""}</textarea>
-              <button type="button" data-id="${d.id}" class="f-save w-full bg-[#141414] text-[#FAF2F0] py-1.5 rounded-full font-medium">Save Changes</button>
+              <input type="text" value="${it.topNotes || ""}" placeholder="Top Notes" class="f-top w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
+              <input type="text" value="${it.middleNotes || ""}" placeholder="Middle Notes" class="f-mid w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
+              <input type="text" value="${it.baseNotes || ""}" placeholder="Base Notes" class="f-base w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5" />
+              <textarea rows="2" placeholder="Description" class="f-desc w-full bg-white border border-black/20 rounded-lg px-2.5 py-1.5">${it.description || ""}</textarea>
+              <button type="button" data-id="${d.id}" class="f-save w-full bg-[#141414] text-[#FAF2F0] py-1.5 rounded-full font-medium">Save All Details</button>
             </div>
           </div>`;
       }).join("");
@@ -230,11 +239,21 @@
         document.getElementById(`ed-${b.dataset.id}`)?.classList.toggle("hidden");
       }));
 
+      document.querySelectorAll(".qp-save").forEach(b => b.addEventListener("click", async () => {
+        const inp = document.querySelector(`.qp-input[data-id="${b.dataset.id}"]`);
+        if (!inp || !inp.value.trim()) return;
+        await updateDoc(doc(db, "products", b.dataset.id), { price: inp.value.trim() });
+        b.textContent = "Saved!";
+        setTimeout(() => { b.textContent = "Save Price"; }, 1200);
+      }));
+
       document.querySelectorAll(".f-save").forEach(b => b.addEventListener("click", async () => {
         const box = document.getElementById(`ed-${b.dataset.id}`);
+        const qp = document.querySelector(`.qp-input[data-id="${b.dataset.id}"]`);
         if (!box) return;
         const name = box.querySelector(".f-name").value.trim();
-        const price = box.querySelector(".f-price").value.trim();
+        const category = box.querySelector(".f-cat").value;
+        const price = qp ? qp.value.trim() : "";
         const size = box.querySelector(".f-size").value.trim();
         const concentration = box.querySelector(".f-conc").value.trim();
         const topNotes = box.querySelector(".f-top").value.trim();
@@ -242,11 +261,11 @@
         const baseNotes = box.querySelector(".f-base").value.trim();
         const description = box.querySelector(".f-desc").value.trim();
         await updateDoc(doc(db, "products", b.dataset.id), {
-          name, price, size, concentration, topNotes, middleNotes, baseNotes, description,
+          name, category, price, size, concentration, topNotes, middleNotes, baseNotes, description,
           notes: makeNotes(description, topNotes, middleNotes, baseNotes)
         });
         b.textContent = "Saved!";
-        setTimeout(() => { b.textContent = "Save Changes"; }, 1200);
+        setTimeout(() => { b.textContent = "Save All Details"; }, 1200);
       }));
 
       document.querySelectorAll(".del-btn").forEach(b => b.addEventListener("click", async () => {
@@ -255,4 +274,5 @@
     });
   </script>
 </body>
-</html>
+  </html>
+  
