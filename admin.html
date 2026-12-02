@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quins Perfumes — Manage Catalogue</title>
+  <title>Quins Perfumes — Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FAF2F0] text-[#141414] min-h-screen p-4 sm:p-8 font-sans">
@@ -11,31 +11,30 @@
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-2xl font-bold tracking-wide">QUINS PERFUMES</h1>
-        <p class="text-xs text-neutral-600">Add, update prices, or remove catalogue items</p>
+        <p class="text-xs text-neutral-600">Add, edit details & prices, or delete items</p>
       </div>
-      <a href="index.html" class="text-xs underline font-medium">View Live Site →</a>
+      <a href="index.html" class="text-xs underline font-medium">Live Store →</a>
     </div>
 
-    <!-- Add Product Form -->
-    <form id="add-form" class="bg-white p-5 rounded-2xl border border-black/10 shadow-sm space-y-4">
+    <form id="add-form" class="bg-white p-5 rounded-2xl border border-black/10 shadow-sm space-y-3.5">
       <h2 class="font-semibold text-base">Add New Product</h2>
 
       <div>
         <label class="block text-xs font-medium mb-1">Admin Secret PIN *</label>
-        <input id="adminPin" type="password" required placeholder="Enter secret PIN"
-               class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
+        <input id="adminPin" type="password" required placeholder="Enter PIN"
+               class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
       </div>
 
       <div>
         <label class="block text-xs font-medium mb-1">Product Name *</label>
         <input id="name" type="text" required placeholder="e.g. Lattafa Khamrah Qahwa"
-               class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
+               class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="block text-xs font-medium mb-1">Category *</label>
-          <select id="category" class="w-full border border-black/20 rounded-xl px-3 py-2.5 text-sm bg-white">
+          <select id="category" class="w-full border border-black/20 rounded-xl px-3 py-2 text-sm bg-white">
             <option value="unisex">Unisex</option>
             <option value="womens">Women's Fragrance</option>
             <option value="sprays">Body Sprays</option>
@@ -43,69 +42,50 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-medium mb-1">Retail Price (₦ or Status)</label>
-          <input id="price" type="text" placeholder="e.g. ₦38,200 or Price pending wholesale verification"
-                 class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
+          <label class="block text-xs font-medium mb-1">Retail Price</label>
+          <input id="price" type="text" placeholder="₦38,200 or Price pending wholesale verification"
+                 class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="block text-xs font-medium mb-1">Size</label>
-          <input id="size" type="text" placeholder="e.g. 100ml"
-                 class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="size" type="text" placeholder="100ml"
+                 class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium mb-1">Concentration</label>
-          <input id="concentration" type="text" placeholder="e.g. Eau de Parfum (EDP)"
-                 class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="concentration" type="text" placeholder="Eau de Parfum (EDP)"
+                 class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
         </div>
       </div>
 
-      <div>
-        <label class="block text-xs font-medium mb-1">Top Notes</label>
-        <input id="topNotes" type="text" placeholder="e.g. Ginger, Cinnamon and Cardamom"
-               class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
-      </div>
+      <input id="topNotes" type="text" placeholder="Top Notes (e.g. Ginger, Cinnamon, Cardamom)"
+             class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
+      <input id="middleNotes" type="text" placeholder="Middle Notes (e.g. Praline, Candied Fruits)"
+             class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
+      <input id="baseNotes" type="text" placeholder="Base Notes (e.g. Coffee, Vanilla, Tonka Bean)"
+             class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm" />
+
+      <textarea id="description" rows="2" placeholder="Description..."
+                class="w-full border border-black/20 rounded-xl px-3.5 py-2 text-sm"></textarea>
 
       <div>
-        <label class="block text-xs font-medium mb-1">Middle Notes</label>
-        <input id="middleNotes" type="text" placeholder="e.g. Praline, Candied Fruits and White Flowers"
-               class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-medium mb-1">Base Notes</label>
-        <input id="baseNotes" type="text" placeholder="e.g. Coffee, Vanilla, Tonka Bean, Benzoin and Musk"
-               class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-medium mb-1">Description</label>
-        <textarea id="description" rows="3" placeholder="Write the full fragrance description..."
-                  class="w-full border border-black/20 rounded-xl px-3.5 py-2.5 text-sm"></textarea>
-      </div>
-
-      <!-- Phone Gallery Photo Picker -->
-      <div class="space-y-2">
-        <label class="block text-xs font-medium">Original Bottle Photo (From Phone Gallery)</label>
-        <label for="photoFile"
-               class="flex flex-col items-center justify-center border-2 border-dashed border-black/20 rounded-2xl p-4 text-center cursor-pointer hover:bg-neutral-50 transition">
-          <span class="text-xs font-semibold text-[#141414]">Tap to Choose Bottle Photo from Gallery or Camera</span>
-          <span id="file-label" class="text-[11px] text-neutral-500 mt-0.5">Upload each fragrance's original bottle photo separately</span>
+        <label for="photoFile" class="block border-2 border-dashed border-black/20 rounded-xl p-3 text-center cursor-pointer text-xs font-medium">
+          <span id="file-label">Tap to Choose Bottle Photo from Gallery</span>
           <input id="photoFile" type="file" accept="image/*" class="hidden" />
         </label>
-        <img id="preview-img" src="" alt="Preview" class="hidden w-full h-44 object-cover rounded-xl border border-black/10" />
+        <img id="preview-img" src="" alt="" class="hidden mt-2 w-full h-40 object-cover rounded-xl" />
       </div>
 
       <button type="submit" id="submit-btn"
-              class="w-full bg-[#141414] text-[#FAF2F0] py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition">
+              class="w-full bg-[#141414] text-[#FAF2F0] py-2.5 rounded-full text-sm font-semibold">
         Publish to Website
       </button>
       <p id="status-msg" class="text-xs text-center font-medium"></p>
     </form>
 
-    <!-- Current Live Items (Editable Retail Prices) -->
     <div class="bg-white p-5 rounded-2xl border border-black/10 shadow-sm space-y-3">
       <h2 class="font-semibold text-base">Live Catalogue Items</h2>
       <div id="admin-list" class="divide-y divide-black/10 text-sm">
@@ -116,23 +96,11 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const CLOUDINARY_CLOUD_NAME = "iivniv6y";
-    const CLOUDINARY_UPLOAD_PRESET = "quins_unsigned";
-
-    const firebaseConfig = {
+    const CLOUD_NAME = "iivniv6y";
+    const UPLOAD_PRESET = "quins_unsigned";
+    const db = getFirestore(initializeApp({
       apiKey: "AIzaSyCO3_ub7U3jFDI9VwF1bMp_zCpbCm2MPO4",
       authDomain: "quinsperfumes.firebaseapp.com",
       projectId: "quinsperfumes",
@@ -140,10 +108,7 @@
       messagingSenderId: "68314788779",
       appId: "1:68314788779:web:8c5a7bf74e9343604598ee",
       measurementId: "G-DJZ5Y2JD50"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    }));
 
     const form = document.getElementById("add-form");
     const statusMsg = document.getElementById("status-msg");
@@ -152,171 +117,142 @@
     const previewImg = document.getElementById("preview-img");
     const fileLabel = document.getElementById("file-label");
 
+    const makeNotes = (desc, top, mid, base) => {
+      const n = [top && `Top: ${top}`, mid && `Middle: ${mid}`, base && `Base: ${base}`].filter(Boolean).join(" • ");
+      return [desc, n].filter(Boolean).join(" • ");
+    };
+
     photoInput.addEventListener("change", () => {
-      const file = photoInput.files[0];
-      if (!file) {
-        previewImg.classList.add("hidden");
-        fileLabel.textContent = "Upload each fragrance's original bottle photo separately";
-        return;
-      }
-      fileLabel.textContent = file.name;
-      previewImg.src = URL.createObjectURL(file);
+      const f = photoInput.files[0];
+      if (!f) return previewImg.classList.add("hidden");
+      fileLabel.textContent = f.name;
+      previewImg.src = URL.createObjectURL(f);
       previewImg.classList.remove("hidden");
     });
 
-    async function uploadToCloudinary(file) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
-        method: "POST",
-        body: formData
-      });
-
-      if (!res.ok) throw new Error("Image upload failed");
-      const data = await res.json();
-      return data.secure_url;
+    async function uploadImg(file) {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("upload_preset", UPLOAD_PRESET);
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, { method: "POST", body: fd });
+      if (!r.ok) throw new Error("upload");
+      return (await r.json()).secure_url;
     }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submit-btn");
-      const pinValue = document.getElementById("adminPin").value.trim();
-
-      if (pinValue !== "Gullu") {
+      const pin = document.getElementById("adminPin").value.trim();
+      if (pin !== "Gullu") {
         statusMsg.className = "text-xs text-center font-medium text-red-600";
-        statusMsg.textContent = "Incorrect Admin Secret PIN.";
+        statusMsg.textContent = "Wrong PIN.";
         return;
       }
-
       btn.disabled = true;
       statusMsg.textContent = "";
-
       try {
-        let imageUrl = "";
-        const selectedFile = photoInput.files[0];
-
-        if (selectedFile) {
+        let image = "";
+        if (photoInput.files[0]) {
           btn.textContent = "Uploading photo...";
-          imageUrl = await uploadToCloudinary(selectedFile);
+          image = await uploadImg(photoInput.files[0]);
         }
-
         const topNotes = document.getElementById("topNotes").value.trim();
         const middleNotes = document.getElementById("middleNotes").value.trim();
         const baseNotes = document.getElementById("baseNotes").value.trim();
         const description = document.getElementById("description").value.trim();
-
-        const combinedNotes = [
-          topNotes ? `Top: ${topNotes}` : "",
-          middleNotes ? `Middle: ${middleNotes}` : "",
-          baseNotes ? `Base: ${baseNotes}` : ""
-        ].filter(Boolean).join(" • ");
+        const size = document.getElementById("size").value.trim();
+        const concentration = document.getElementById("concentration").value.trim();
 
         btn.textContent = "Publishing...";
         await addDoc(collection(db, "products"), {
-          adminPin: pinValue,
+          adminPin: pin,
           name: document.getElementById("name").value.trim(),
           category: document.getElementById("category").value,
           price: document.getElementById("price").value.trim() || "Price pending wholesale verification",
-          size: document.getElementById("size").value.trim(),
-          concentration: document.getElementById("concentration").value.trim(),
-          topNotes,
-          middleNotes,
-          baseNotes,
-          description,
-          notes: description ? `${description}${combinedNotes ? ` • ${combinedNotes}` : ""}` : combinedNotes,
-          image: imageUrl,
+          size, concentration, topNotes, middleNotes, baseNotes, description,
+          notes: makeNotes(description, topNotes, middleNotes, baseNotes),
+          image,
           createdAt: serverTimestamp()
         });
-
         statusMsg.className = "text-xs text-center font-medium text-green-700";
-        statusMsg.textContent = "Published! Item is now live on the website.";
-        document.getElementById("name").value = "";
-        document.getElementById("price").value = "";
-        document.getElementById("size").value = "";
-        document.getElementById("concentration").value = "";
-        document.getElementById("topNotes").value = "";
-        document.getElementById("middleNotes").value = "";
-        document.getElementById("baseNotes").value = "";
-        document.getElementById("description").value = "";
-        photoInput.value = "";
+        statusMsg.textContent = "Published!";
+        form.reset();
         previewImg.classList.add("hidden");
-        fileLabel.textContent = "Upload each fragrance's original bottle photo separately";
-      } catch (err) {
+        fileLabel.textContent = "Tap to Choose Bottle Photo from Gallery";
+      } catch {
         statusMsg.className = "text-xs text-center font-medium text-red-600";
-        statusMsg.textContent = err.message === "Image upload failed"
-          ? "Photo upload failed: Check your Cloudinary Cloud Name & Unsigned Preset."
-          : "Failed: Check your Admin Secret PIN or Firestore rules.";
+        statusMsg.textContent = "Error publishing. Check PIN or rules.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Publish to Website";
       }
     });
 
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      if (snapshot.empty) {
-        adminList.innerHTML = `<p class="text-xs text-neutral-500 py-2">No products yet. Add your first item above!</p>`;
+    onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
+      if (snap.empty) {
+        adminList.innerHTML = `<p class="text-xs text-neutral-500 py-2">No products yet.</p>`;
         return;
       }
-
-      adminList.innerHTML = snapshot.docs.map(d => {
-        const item = d.data();
+      adminList.innerHTML = snap.docs.map(d => {
+        const it = d.data();
         return `
-          <div class="py-3 flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                ${item.image ? `<img src="${item.image}" alt="" class="w-11 h-11 rounded-lg object-cover border border-black/10" />` : ""}
+          <div class="py-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${it.image ? `<img src="${it.image}" alt="" class="w-10 h-10 rounded-lg object-cover" />` : ""}
                 <div>
-                  <p class="font-semibold">${item.name}</p>
-                  <p class="text-xs text-neutral-500">${item.size || ""} ${item.concentration ? `• ${item.concentration}` : ""} • ${item.category}</p>
+                  <p class="font-semibold text-sm">${it.name || ""}</p>
+                  <p class="text-[11px] text-neutral-500">${it.price || ""} • ${it.size || ""} ${it.concentration || ""}</p>
                 </div>
               </div>
-              <button data-id="${d.id}" class="delete-btn text-xs text-red-600 font-medium border border-red-200 px-3 py-1 rounded-full hover:bg-red-50">
-                Delete
-              </button>
+              <div class="flex gap-1.5">
+                <button type="button" data-id="${d.id}" class="ed-toggle text-xs border px-2.5 py-1 rounded-full">Edit</button>
+                <button type="button" data-id="${d.id}" class="del-btn text-xs text-red-600 border border-red-200 px-2.5 py-1 rounded-full">Delete</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <input type="text" value="${item.price || ""}" data-id="${d.id}"
-                     placeholder="Retail price or status"
-                     class="price-input flex-1 border border-black/20 rounded-lg px-2.5 py-1.5 text-xs" />
-              <button data-id="${d.id}" class="save-price-btn text-xs font-medium bg-[#141414] text-[#FAF2F0] px-3 py-1.5 rounded-full">
-                Save Price
-              </button>
+            <div id="ed-${d.id}" class="hidden p-3 bg-neutral-50 rounded-xl border space-y-2 text-xs">
+              <input type="text" value="${it.name || ""}" placeholder="Name" class="f-name w-full border rounded-lg px-2.5 py-1.5" />
+              <input type="text" value="${it.price || ""}" placeholder="Price" class="f-price w-full border rounded-lg px-2.5 py-1.5" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" value="${it.size || ""}" placeholder="Size" class="f-size border rounded-lg px-2.5 py-1.5" />
+                <input type="text" value="${it.concentration || ""}" placeholder="Concentration" class="f-conc border rounded-lg px-2.5 py-1.5" />
+              </div>
+              <input type="text" value="${it.topNotes || ""}" placeholder="Top Notes" class="f-top w-full border rounded-lg px-2.5 py-1.5" />
+              <input type="text" value="${it.middleNotes || ""}" placeholder="Middle Notes" class="f-mid w-full border rounded-lg px-2.5 py-1.5" />
+              <input type="text" value="${it.baseNotes || ""}" placeholder="Base Notes" class="f-base w-full border rounded-lg px-2.5 py-1.5" />
+              <textarea rows="2" placeholder="Description" class="f-desc w-full border rounded-lg px-2.5 py-1.5">${it.description || ""}</textarea>
+              <button type="button" data-id="${d.id}" class="f-save w-full bg-[#141414] text-[#FAF2F0] py-1.5 rounded-full font-medium">Save Changes</button>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
 
-      document.querySelectorAll(".save-price-btn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.id;
-          const input = document.querySelector(`.price-input[data-id="${id}"]`);
-          const newPrice = input ? input.value.trim() : "";
-          if (!newPrice) return;
-          try {
-            await updateDoc(doc(db, "products", id), { price: newPrice });
-            btn.textContent = "Saved";
-            setTimeout(() => { btn.textContent = "Save Price"; }, 1500);
-          } catch (err) {
-            alert("Could not update price. Check Firestore rules.");
-          }
-        });
-      });
+      document.querySelectorAll(".ed-toggle").forEach(b => b.addEventListener("click", () => {
+        document.getElementById(`ed-${b.dataset.id}`)?.classList.toggle("hidden");
+      }));
 
-      document.querySelectorAll(".delete-btn").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (!confirm("Remove this product from the live website?")) return;
-          try {
-            await deleteDoc(doc(db, "products", btn.dataset.id));
-          } catch (err) {
-            alert("Could not delete. Check Firestore rules.");
-          }
+      document.querySelectorAll(".f-save").forEach(b => b.addEventListener("click", async () => {
+        const box = document.getElementById(`ed-${b.dataset.id}`);
+        if (!box) return;
+        const name = box.querySelector(".f-name").value.trim();
+        const price = box.querySelector(".f-price").value.trim();
+        const size = box.querySelector(".f-size").value.trim();
+        const concentration = box.querySelector(".f-conc").value.trim();
+        const topNotes = box.querySelector(".f-top").value.trim();
+        const middleNotes = box.querySelector(".f-mid").value.trim();
+        const baseNotes = box.querySelector(".f-base").value.trim();
+        const description = box.querySelector(".f-desc").value.trim();
+        await updateDoc(doc(db, "products", b.dataset.id), {
+          name, price, size, concentration, topNotes, middleNotes, baseNotes, description,
+          notes: makeNotes(description, topNotes, middleNotes, baseNotes)
         });
-      });
+        b.textContent = "Saved!";
+        setTimeout(() => { b.textContent = "Save Changes"; }, 1200);
+      }));
+
+      document.querySelectorAll(".del-btn").forEach(b => b.addEventListener("click", async () => {
+        if (confirm("Delete this item?")) await deleteDoc(doc(db, "products", b.dataset.id));
+      }));
     });
   </script>
 </body>
-  </html>
-  
+</html>
