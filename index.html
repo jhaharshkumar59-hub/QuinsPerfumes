@@ -1,172 +1,88 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QUINS PERFUMES | Curated scents. Timeless impressions.</title>
+  <title>Quins Perfumes — Luxury Fragrances</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    body {
-      background-color: #FAF2F0;
-      color: #141414;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .font-serif-brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
-  </style>
 </head>
-<body class="antialiased selection:bg-[#141414] selection:text-[#FAF2F0]">
+<body class="bg-[#FAF2F0] text-[#141414] min-h-screen font-sans antialiased">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-[#FAF2F0]/90 backdrop-blur-md border-b border-black/10">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF2F0]/95 backdrop-blur border-b border-black/10">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-full border border-[#141414] flex items-center justify-center font-serif-brand font-bold text-lg tracking-tighter">
-          QP
-        </span>
-        <div>
-          <span class="font-serif-brand font-semibold tracking-[0.18em] text-base sm:text-lg block leading-none">
-            QUINS PERFUMES
-          </span>
-        </div>
+      <button id="brand-home" type="button" class="text-left">
+        <span class="block text-lg sm:text-xl font-bold tracking-[0.18em]">QUINS PERFUMES</span>
+        <span class="block text-[10px] tracking-widest uppercase text-neutral-500">Curated by Elizabeth Ifem Matthew</span>
+      </button>
+      <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+         target="_blank" rel="noopener"
+         class="bg-[#141414] text-[#FAF2F0] text-xs font-semibold px-4 py-2 rounded-full">
+        WhatsApp
       </a>
-      <div class="flex items-center gap-3">
-        <a href="https://instagram.com/quinsperfumes" target="_blank" rel="noopener"
-           class="text-xs sm:text-sm font-medium text-neutral-700 hover:text-black underline-offset-4 hover:underline">
-          @quinsperfumes
-        </a>
-        <a href="https://wa.me/message/ZAVR6KZQEYQIK1"
-           target="_blank" rel="noopener"
-           class="bg-[#141414] text-[#FAF2F0] text-xs sm:text-sm font-medium px-4 py-2 rounded-full hover:bg-neutral-800 transition">
-          Chat Now
-        </a>
-      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-4xl mx-auto px-4 pt-12 pb-10 sm:pt-16 sm:pb-14 text-center">
-    <div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-black/20 bg-white/60 mb-5 shadow-sm">
-      <span class="font-serif-brand text-4xl font-bold tracking-tight">QP</span>
+  <!-- Main Catalogue View -->
+  <main id="catalog-view" class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+    <div class="text-center space-y-1.5 py-2">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Signature Scents &amp; Originals</h1>
+      <p class="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto">
+        Explore authentic perfumes, body sprays, and skincare. Tap any bottle for full fragrance notes and direct WhatsApp ordering.
+      </p>
     </div>
-    <h1 class="font-serif-brand text-4xl sm:text-6xl font-semibold tracking-[0.14em] uppercase text-[#141414]">
-      QUINS PERFUMES
-    </h1>
-    <p class="font-serif-brand italic text-xl sm:text-2xl text-neutral-700 mt-2">
-      Curated scents. Timeless impressions.
-    </p>
-    <p class="text-sm sm:text-base text-neutral-600 max-w-xl mx-auto mt-4 leading-relaxed">
-      Handpicked luxury perfumes, unisex and signature scents, and skincare curated by Elizabeth Ifem Matthew. Waybill delivery to all states across Nigeria plus worldwide shipping.
-    </p>
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-      <a href="#catalog"
-         class="bg-[#141414] text-[#FAF2F0] px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-neutral-800 transition">
-        Discover Your Signature Scent
-      </a>
-      <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes!%20I%20want%20to%20discover%20my%20signature%20scent."
-         target="_blank" rel="noopener"
-         class="border border-[#141414] text-[#141414] px-7 py-3 rounded-full text-sm font-medium tracking-wide hover:bg-black/5 transition">
-        WhatsApp: 0703 436 7246
-      </a>
-    </div>
-  </section>
 
-  <!-- Trust Highlights -->
-  <section class="border-y border-black/10 bg-white/50">
-    <div class="max-w-5xl mx-auto px-4 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs sm:text-sm">
-      <div>
-        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">Handpicked Quality</span>
-        <span class="font-medium">Luxury Perfumes, Unisex Scents &amp; Skincare</span>
-      </div>
-      <div>
-        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">All States &amp; Worldwide</span>
-        <span class="font-medium">Nationwide Waybill Across Nigeria &amp; Global Shipping</span>
-      </div>
-      <div>
-        <span class="font-semibold block uppercase tracking-wider text-[11px] text-neutral-500">Curated by Elizabeth</span>
-        <span class="font-medium">Direct DM &amp; WhatsApp Scent Recommendations</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product Catalog -->
-  <main id="catalog" class="max-w-5xl mx-auto px-4 py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-      <div>
-        <h2 class="font-serif-brand text-3xl sm:text-4xl font-semibold">Signature Catalogue</h2>
-        <p class="text-sm text-neutral-600 mt-1">Tap any item to confirm availability and waybill or shipping details on WhatsApp.</p>
-      </div>
-
-      <!-- Category Filter Buttons -->
-      <div id="filter-buttons" class="flex flex-wrap gap-2">
-        <button data-filter="all" class="filter-btn bg-[#141414] text-[#FAF2F0] px-4 py-1.5 rounded-full text-xs font-medium transition">All</button>
-        <button data-filter="unisex" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Unisex &amp; Signature</button>
-        <button data-filter="sprays" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Body Sprays</button>
-        <button data-filter="skincare" class="filter-btn bg-white/80 text-[#141414] border border-black/15 px-4 py-1.5 rounded-full text-xs font-medium hover:bg-black/5 transition">Skincare</button>
+    <!-- Search & Category Filter -->
+    <div class="space-y-3">
+      <input id="search-input" type="search" placeholder="Search perfume, brand, or notes (e.g. Khamrah, vanilla, coffee)..."
+             class="w-full bg-white border border-black/15 rounded-full px-4 py-2.5 text-sm outline-none focus:border-black" />
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto pb-1 text-xs font-medium">
+        <button data-cat="all" class="cat-btn shrink-0 bg-[#141414] text-[#FAF2F0] px-4 py-2 rounded-full">All</button>
+        <button data-cat="unisex" class="cat-btn shrink-0 bg-white border border-black/15 px-4 py-2 rounded-full">Unisex</button>
+        <button data-cat="womens" class="cat-btn shrink-0 bg-white border border-black/15 px-4 py-2 rounded-full">Women's Fragrance</button>
+        <button data-cat="sprays" class="cat-btn shrink-0 bg-white border border-black/15 px-4 py-2 rounded-full">Body Sprays</button>
+        <button data-cat="skincare" class="cat-btn shrink-0 bg-white border border-black/15 px-4 py-2 rounded-full">Skincare</button>
       </div>
     </div>
 
     <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="col-span-full text-center py-10 text-sm text-neutral-500">Loading signature scents...</div>
+    <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
+      <p class="col-span-full text-center text-xs text-neutral-500 py-10">Loading collection...</p>
     </div>
   </main>
 
-  <!-- Custom Scent / Waybill Banner -->
-  <section class="max-w-5xl mx-auto px-4 pb-14">
-    <div class="bg-[#141414] text-[#FAF2F0] rounded-2xl p-7 sm:p-10 text-center">
-      <h3 class="font-serif-brand text-2xl sm:text-3xl font-semibold">Ready to Order or Need a Custom Combo?</h3>
-      <p class="text-sm text-neutral-300 max-w-lg mx-auto mt-2">
-        Message us on WhatsApp or Instagram DM (@quinsperfumes) for individual bottles, masculine combos, skincare, and waybill rates to your state or country.
-      </p>
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes!%20I%20would%20like%20to%20order%20and%20check%20waybill/shipping%20rates."
-           target="_blank" rel="noopener"
-           class="bg-[#FAF2F0] text-[#141414] px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-white transition">
-          Order on WhatsApp
-        </a>
-        <a href="https://instagram.com/quinsperfumes"
-           target="_blank" rel="noopener"
-           class="border border-white/30 text-[#FAF2F0] px-6 py-2.5 rounded-full text-sm font-medium hover:bg-white/10 transition">
-          DM @quinsperfumes
-        </a>
-      </div>
+  <!-- Dedicated Product Page View -->
+  <section id="product-view" class="hidden max-w-3xl mx-auto px-4 py-6 space-y-5">
+    <div class="flex items-center justify-between">
+      <button id="back-btn" type="button" class="text-xs font-semibold border border-black/20 bg-white px-4 py-2 rounded-full">
+        ← Back to Catalogue
+      </button>
+      <button id="copy-link-btn" type="button" class="text-xs font-medium underline text-neutral-700">
+        Copy Product Link
+      </button>
     </div>
+    <div id="product-detail" class="bg-white rounded-3xl border border-black/10 overflow-hidden shadow-sm"></div>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-black/10 bg-white/40 py-8">
-    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <p class="font-serif-brand font-bold tracking-[0.16em] text-lg">QUINS PERFUMES</p>
-        <p class="font-serif-brand italic text-sm text-neutral-600">Curated scents. Timeless impressions. — Elizabeth Ifem Matthew</p>
-      </div>
-      <div class="text-sm space-y-1">
-        <p>
-          Instagram:
-          <a href="https://instagram.com/quinsperfumes" target="_blank" rel="noopener" class="font-semibold underline">
-            @quinsperfumes
-          </a>
-        </p>
-        <p>
-          WhatsApp:
-          <a href="https://wa.me/2347034367246" target="_blank" rel="noopener" class="font-semibold underline">
-            0703 436 7246
-          </a>
-        </p>
-      </div>
-    </div>
+  <footer class="mt-12 border-t border-black/10 py-6 text-center text-xs text-neutral-500 space-y-1">
+    <p class="font-semibold text-[#141414] tracking-widest">QUINS PERFUMES</p>
+    <p>Authentic Fragrances • Fast WhatsApp Ordering</p>
   </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
+    const WHATSAPP_NUM = "2347034367246";
+    const CAT_LABELS = {
+      unisex: "Unisex",
+      womens: "Women's Fragrance",
+      sprays: "Body Sprays",
+      skincare: "Skincare"
+    };
+
+    const db = getFirestore(initializeApp({
       apiKey: "AIzaSyCO3_ub7U3jFDI9VwF1bMp_zCpbCm2MPO4",
       authDomain: "quinsperfumes.firebaseapp.com",
       projectId: "quinsperfumes",
@@ -174,100 +90,176 @@
       messagingSenderId: "68314788779",
       appId: "1:68314788779:web:8c5a7bf74e9343604598ee",
       measurementId: "G-DJZ5Y2JD50"
-    };
+    }));
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const WHATSAPP_NUMBER = "2347034367246";
-    const FALLBACK_IMG = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80";
-
-    const categoryLabels = {
-      unisex: "Unisex & Signature",
-      sprays: "Body Spray",
-      skincare: "Skincare"
-    };
+    const catalogView = document.getElementById("catalog-view");
+    const productView = document.getElementById("product-view");
+    const productGrid = document.getElementById("product-grid");
+    const productDetail = document.getElementById("product-detail");
+    const searchInput = document.getElementById("search-input");
+    const copyLinkBtn = document.getElementById("copy-link-btn");
 
     let allProducts = [];
-    let currentFilter = "all";
+    let activeCat = "all";
+    let currentProductId = null;
 
-    const grid = document.getElementById("product-grid");
-    const filterBtns = document.querySelectorAll(".filter-btn");
+    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isPendingPrice = p => !p || /pending|wholesale|verif|tbd/i.test(p);
+    const displayPrice = p => isPendingPrice(p) ? "Price on Request" : p;
 
-    function renderProducts() {
-      const filtered = currentFilter === "all"
-        ? allProducts
-        : allProducts.filter(p => p.category === currentFilter);
+    function waLink(item) {
+      const details = [item.name, item.size, item.concentration].filter(Boolean).join(" - ");
+      const msg = isPendingPrice(item.price)
+        ? `Hello Quins Perfumes, I would like to ask for the current price and availability of ${details}.`
+        : `Hello Quins Perfumes, I would like to order ${details} (${item.price}).`;
+      return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+    }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white/80 rounded-2xl border border-black/10 p-8 text-center">
-            <p class="font-serif-brand text-2xl font-semibold">No items listed here yet</p>
-            <p class="text-sm text-neutral-600 mt-1">Message Elizabeth on WhatsApp to check available stock.</p>
-          </div>
-        `;
+    function renderGrid() {
+      const term = searchInput.value.trim().toLowerCase();
+      const filtered = allProducts.filter(p => {
+        const matchCat = activeCat === "all" || p.category === activeCat;
+        const hay = [p.name, p.category, CAT_LABELS[p.category], p.topNotes, p.middleNotes, p.baseNotes, p.description, p.notes]
+          .filter(Boolean).join(" ").toLowerCase();
+        return matchCat && (!term || hay.includes(term));
+      });
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<p class="col-span-full text-center text-xs text-neutral-500 py-10">No matching products found.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const priceText = item.price ? item.price : "Ask for Price";
-        const sizeText = item.size || "Signature Bottle";
-        const message = encodeURIComponent(
-          `Hello Quins Perfumes! I'd like to inquire/order:\n• Item: ${item.name} (${sizeText})\n• Listed Price: ${priceText}\n\nPlease share availability and waybill/shipping details.`
-        );
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-
+      productGrid.innerHTML = filtered.map(p => {
+        const pending = isPendingPrice(p.price);
         return `
-          <div class="bg-white rounded-2xl border border-black/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
-            <div>
-              <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
-                <img src="${item.image || FALLBACK_IMG}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
-                ${item.badge ? `<span class="absolute top-3 left-3 bg-[#141414] text-[#FAF2F0] text-[11px] font-medium px-3 py-1 rounded-full">${item.badge}</span>` : ""}
+          <article data-id="${p.id}" class="prod-card cursor-pointer bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="aspect-[4/5] bg-[#F5EAE7] overflow-hidden">
+              ${p.image
+                ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />`
+                : `<div class="w-full h-full flex items-center justify-center text-xs text-neutral-400">No Image</div>`}
+            </div>
+            <div class="p-3 flex flex-col flex-1 justify-between gap-2">
+              <div>
+                <span class="inline-block text-[10px] font-medium uppercase tracking-wider text-neutral-500">
+                  ${esc(CAT_LABELS[p.category] || p.category || "Fragrance")}
+                </span>
+                <h2 class="font-semibold text-sm leading-snug mt-0.5 line-clamp-2">${esc(p.name)}</h2>
+                <p class="text-[11px] text-neutral-500 mt-0.5">${esc([p.size, p.concentration].filter(Boolean).join(" • "))}</p>
               </div>
-              <div class="p-5">
-                <div class="flex items-center justify-between text-xs text-neutral-500 mb-1">
-                  <span>${categoryLabels[item.category] || "Signature"}</span>
-                  <span>${sizeText}</span>
-                </div>
-                <h3 class="font-serif-brand text-2xl font-semibold text-[#141414]">${item.name}</h3>
-                <p class="text-xs text-neutral-600 mt-1.5 leading-relaxed">
-                  ${item.notes || "Curated fragrance — tap WhatsApp for full notes & availability."}
-                </p>
+              <div class="pt-1 border-t border-black/5 flex items-center justify-between gap-1">
+                <span class="text-xs sm:text-sm font-bold ${pending ? "text-neutral-600 italic font-medium" : ""}">
+                  ${esc(displayPrice(p.price))}
+                </span>
+                <span class="text-[11px] underline text-neutral-600">Details</span>
               </div>
             </div>
-            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-black/5">
-              <span class="text-base sm:text-lg font-bold text-[#141414]">${priceText}</span>
-              <a href="${waLink}" target="_blank" rel="noopener"
-                 class="bg-[#141414] text-[#FAF2F0] text-xs font-medium px-4 py-2.5 rounded-full hover:bg-neutral-800 transition">
-                Order on WhatsApp
-              </a>
-            </div>
-          </div>
-        `;
+          </article>`;
       }).join("");
+
+      document.querySelectorAll(".prod-card").forEach(card => {
+        card.addEventListener("click", () => openProduct(card.dataset.id, true));
+      });
     }
 
-    filterBtns.forEach(btn => {
+    function openProduct(id, pushState = true) {
+      const p = allProducts.find(x => x.id === id);
+      if (!p) return closeProduct(false);
+      currentProductId = id;
+      const pending = isPendingPrice(p.price);
+      const hasNotes = p.topNotes || p.middleNotes || p.baseNotes;
+
+      productDetail.innerHTML = `
+        <div class="grid sm:grid-cols-2">
+          <div class="bg-[#F5EAE7] flex items-center justify-center p-4 sm:p-6">
+            ${p.image
+              ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full max-h-[380px] object-contain rounded-2xl" />`
+              : `<div class="h-64 flex items-center justify-center text-xs text-neutral-400">No Image Available</div>`}
+          </div>
+          <div class="p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                <span class="bg-[#FAF2F0] border border-black/10 px-2.5 py-0.5 rounded-full">${esc(CAT_LABELS[p.category] || p.category || "Fragrance")}</span>
+                ${p.size ? `<span class="bg-[#FAF2F0] border border-black/10 px-2.5 py-0.5 rounded-full">${esc(p.size)}</span>` : ""}
+                ${p.concentration ? `<span class="bg-[#FAF2F0] border border-black/10 px-2.5 py-0.5 rounded-full">${esc(p.concentration)}</span>` : ""}
+              </div>
+
+              <h1 class="text-xl sm:text-2xl font-bold leading-tight">${esc(p.name)}</h1>
+
+              <p class="text-lg font-bold ${pending ? "text-neutral-600 italic text-base font-medium" : ""}">
+                ${esc(displayPrice(p.price))}
+              </p>
+
+              ${p.description ? `<p class="text-sm text-neutral-700 leading-relaxed">${esc(p.description)}</p>` : ""}
+
+              ${hasNotes ? `
+                <div class="bg-[#FAF2F0] rounded-2xl p-3.5 border border-black/10 space-y-2 text-xs">
+                  <p class="font-semibold uppercase tracking-wider text-[10px] text-neutral-500">Fragrance Notes</p>
+                  ${p.topNotes ? `<p><span class="font-semibold">Top Notes:</span> ${esc(p.topNotes)}</p>` : ""}
+                  ${p.middleNotes ? `<p><span class="font-semibold">Middle Notes:</span> ${esc(p.middleNotes)}</p>` : ""}
+                  ${p.baseNotes ? `<p><span class="font-semibold">Base Notes:</span> ${esc(p.baseNotes)}</p>` : ""}
+                </div>
+              ` : (p.notes ? `<p class="text-xs text-neutral-600 bg-[#FAF2F0] rounded-2xl p-3.5 border border-black/10">${esc(p.notes)}</p>` : "")}
+            </div>
+
+            <a href="${waLink(p)}" target="_blank" rel="noopener"
+               class="block w-full text-center bg-[#141414] text-[#FAF2F0] py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition">
+              ${pending ? "Ask Price on WhatsApp" : "Order on WhatsApp"}
+            </a>
+          </div>
+        </div>`;
+
+      catalogView.classList.add("hidden");
+      productView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (pushState) history.pushState({ id }, "", `?product=${encodeURIComponent(id)}`);
+    }
+
+    function closeProduct(pushState = true) {
+      currentProductId = null;
+      productView.classList.add("hidden");
+      catalogView.classList.remove("hidden");
+      if (pushState) history.pushState({}, "", window.location.pathname);
+    }
+
+    document.getElementById("back-btn").addEventListener("click", () => closeProduct(true));
+    document.getElementById("brand-home").addEventListener("click", () => closeProduct(true));
+    searchInput.addEventListener("input", renderGrid);
+
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyLinkBtn.textContent = "Link Copied!";
+        setTimeout(() => { copyLinkBtn.textContent = "Copy Product Link"; }, 1500);
+      } catch {
+        alert("Copy the link from your browser address bar.");
+      }
+    });
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach(b => {
-          b.classList.remove("bg-[#141414]", "text-[#FAF2F0]");
-          b.classList.add("bg-white/80", "text-[#141414]");
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          const active = b.dataset.cat === activeCat;
+          b.className = active
+            ? "cat-btn shrink-0 bg-[#141414] text-[#FAF2F0] px-4 py-2 rounded-full"
+            : "cat-btn shrink-0 bg-white border border-black/15 px-4 py-2 rounded-full";
         });
-        btn.classList.remove("bg-white/80", "text-[#141414]");
-        btn.classList.add("bg-[#141414]", "text-[#FAF2F0]");
-        currentFilter = btn.dataset.filter;
-        renderProducts();
+        renderGrid();
       });
     });
 
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      renderProducts();
-    }, (error) => {
-      console.error(error);
-      grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-red-600">Could not load products. Make sure Firestore Database is created.</div>`;
+    window.addEventListener("popstate", () => {
+      const pid = new URLSearchParams(window.location.search).get("product");
+      if (pid) openProduct(pid, false);
+      else closeProduct(false);
+    });
+
+    onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
+      allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderGrid();
+      const pid = new URLSearchParams(window.location.search).get("product") || currentProductId;
+      if (pid) openProduct(pid, false);
     });
   </script>
 </body>
-  </html>
-  
+</html>
