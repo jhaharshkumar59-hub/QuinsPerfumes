@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quins Perfumes — Luxury Fragrances</title>
+  <link rel="preconnect" href="https://firestore.googleapis.com" />
+  <link rel="preconnect" href="https://res.cloudinary.com" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#FAF2F0] text-[#141414] min-h-screen font-sans antialiased">
@@ -53,7 +55,14 @@
 
     <!-- Product Grid -->
     <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5">
-      <p class="col-span-full text-center text-xs text-neutral-500 py-10">Loading collection...</p>
+      <div class="bg-white rounded-2xl border border-black/10 overflow-hidden animate-pulse">
+        <div class="aspect-[4/5] bg-[#EFE3DF]"></div>
+        <div class="p-3 space-y-2"><div class="h-3 bg-[#EFE3DF] rounded w-1/2"></div><div class="h-4 bg-[#EFE3DF] rounded w-3/4"></div></div>
+      </div>
+      <div class="bg-white rounded-2xl border border-black/10 overflow-hidden animate-pulse">
+        <div class="aspect-[4/5] bg-[#EFE3DF]"></div>
+        <div class="p-3 space-y-2"><div class="h-3 bg-[#EFE3DF] rounded w-1/2"></div><div class="h-4 bg-[#EFE3DF] rounded w-3/4"></div></div>
+      </div>
     </div>
   </main>
 
@@ -85,10 +94,9 @@
     </div>
   </footer>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+  <script>
+    const API_URL = "https://firestore.googleapis.com/v1/projects/quinsperfumes/databases/(default)/documents/products?pageSize=300";
+    const CACHE_KEY = "quins_products_v1";
     const WHATSAPP_NUM = "2347034367246";
     const CAT_LABELS = {
       unisex: "Unisex",
@@ -96,16 +104,6 @@
       sprays: "Body Sprays",
       skincare: "Skincare"
     };
-
-    const db = getFirestore(initializeApp({
-      apiKey: "AIzaSyCO3_ub7U3jFDI9VwF1bMp_zCpbCm2MPO4",
-      authDomain: "quinsperfumes.firebaseapp.com",
-      projectId: "quinsperfumes",
-      storageBucket: "quinsperfumes.firebasestorage.app",
-      messagingSenderId: "68314788779",
-      appId: "1:68314788779:web:8c5a7bf74e9343604598ee",
-      measurementId: "G-DJZ5Y2JD50"
-    }));
 
     const catalogView = document.getElementById("catalog-view");
     const productView = document.getElementById("product-view");
@@ -117,10 +115,40 @@
     let allProducts = [];
     let activeCat = "all";
     let currentProduct = null;
+    let loadedLive = false;
 
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const isPendingPrice = p => !p || /pending|wholesale|verif|tbd/i.test(p);
     const displayPrice = p => isPendingPrice(p) ? "Price on Request" : p;
+    const optImg = (url, w = 500) => {
+      if (!url) return "";
+      if (url.includes("res.cloudinary.com") && url.includes("/image/upload/") && !url.includes("/f_auto")) {
+        return url.replace("/image/upload/", `/image/upload/f_auto,q_auto,w_${w},c_limit/`);
+      }
+      return url;
+    };
+
+    function parseVal(v) {
+      if (!v) return "";
+      if ("stringValue" in v) return v.stringValue;
+      if ("integerValue" in v) return v.integerValue;
+      if ("doubleValue" in v) return String(v.doubleValue);
+      if ("timestampValue" in v) return v.timestampValue;
+      return "";
+    }
+
+    function parseDoc(d) {
+      const f = d.fields || {};
+      const item = { id: d.name.split("/").pop(), _ts: d.createTime || "" };
+      for (const k in f) item[k] = parseVal(f[k]);
+      if (item.createdAt) item._ts = item.createdAt;
+      return item;
+    }
+
+    function toMs(t) {
+      const m = Date.parse(t);
+      return Number.isNaN(m) ? 0 : m;
+    }
 
     function waLink(item) {
       const details = [item.name, item.size, item.concentration].filter(Boolean).join(" - ");
@@ -165,7 +193,7 @@
       });
 
       if (!filtered.length) {
-        productGrid.innerHTML = `<p class="col-span-full text-center text-xs text-neutral-500 py-10">No matching products found.</p>`;
+        productGrid.innerHTML = `<p class="col-span-full text-center text-xs text-neutral-500 py-10">${loadedLive ? "No matching products found." : "Loading collection..."}</p>`;
         return;
       }
 
@@ -175,7 +203,7 @@
           <article data-id="${p.id}" class="prod-card cursor-pointer bg-white rounded-2xl border border-black/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
             <div class="aspect-[4/5] bg-[#F5EAE7] overflow-hidden">
               ${p.image
-                ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />`
+                ? `<img src="${esc(optImg(p.image, 500))}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-cover" />`
                 : `<div class="w-full h-full flex items-center justify-center text-xs text-neutral-400">No Image</div>`}
             </div>
             <div class="p-3 flex flex-col flex-1 justify-between gap-2">
@@ -203,7 +231,10 @@
 
     function openProduct(id, pushState = true) {
       const p = allProducts.find(x => x.id === id);
-      if (!p) return closeProduct(false);
+      if (!p) {
+        if (loadedLive) closeProduct(false);
+        return;
+      }
       currentProduct = p;
       const pending = isPendingPrice(p.price);
       const hasNotes = p.topNotes || p.middleNotes || p.baseNotes;
@@ -212,7 +243,7 @@
         <div class="grid sm:grid-cols-2">
           <div class="bg-[#F5EAE7] flex items-center justify-center p-4 sm:p-6">
             ${p.image
-              ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-full max-h-[380px] object-contain rounded-2xl" />`
+              ? `<img src="${esc(optImg(p.image, 900))}" alt="${esc(p.name)}" decoding="async" class="w-full max-h-[380px] object-contain rounded-2xl" />`
               : `<div class="h-64 flex items-center justify-center text-xs text-neutral-400">No Image Available</div>`}
           </div>
           <div class="p-5 sm:p-7 flex flex-col justify-between gap-5">
@@ -254,7 +285,7 @@
           </div>
         </div>`;
 
-      document.getElementById("detail-share-btn").addEventListener("click", (e) => shareCurrentProduct(e.currentTarget));
+      document.getElementById("detail-share-btn").addEventListener("click", e => shareCurrentProduct(e.currentTarget));
       catalogView.classList.add("hidden");
       productView.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -292,12 +323,41 @@
       else closeProduct(false);
     });
 
-    onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
-      allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderGrid();
-      const pid = new URLSearchParams(window.location.search).get("product") || currentProduct?.id;
-      if (pid) openProduct(pid, false);
-    });
+    // 1. Show cached products instantly on repeat visits
+    const initialPid = new URLSearchParams(window.location.search).get("product");
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (Array.isArray(cached) && cached.length) {
+        allProducts = cached;
+        renderGrid();
+        if (initialPid) openProduct(initialPid, false);
+      }
+    } catch {}
+
+    // 2. Fetch fresh data directly from Firestore REST API (no heavy SDK)
+    async function loadFreshProducts() {
+      try {
+        const res = await fetch(API_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("fetch");
+        const data = await res.json();
+        const docs = (data.documents || []).map(parseDoc);
+        docs.sort((a, b) => toMs(b._ts) - toMs(a._ts));
+        allProducts = docs;
+        loadedLive = true;
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(docs)); } catch {}
+        renderGrid();
+        const pid = new URLSearchParams(window.location.search).get("product") || currentProduct?.id;
+        if (pid) openProduct(pid, false);
+      } catch {
+        loadedLive = true;
+        if (!allProducts.length) {
+          productGrid.innerHTML = `<p class="col-span-full text-center text-xs text-red-600 py-10">Could not load products. Pull down to refresh.</p>`;
+        }
+      }
+    }
+
+    loadFreshProducts();
   </script>
 </body>
-</html>
+  </html>
+  
