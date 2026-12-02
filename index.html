@@ -10,16 +10,22 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-[#FAF2F0]/95 backdrop-blur border-b border-black/10">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
       <button id="brand-home" type="button" class="text-left">
-        <span class="block text-lg sm:text-xl font-bold tracking-[0.18em]">QUINS PERFUMES</span>
+        <span class="block text-base sm:text-xl font-bold tracking-[0.18em]">QUINS PERFUMES</span>
         <span class="block text-[10px] tracking-widest uppercase text-neutral-500">Curated by Elizabeth Ifem Matthew</span>
       </button>
-      <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes%2C%20I%20would%20like%20to%20make%20an%20inquiry."
-         target="_blank" rel="noopener"
-         class="bg-[#141414] text-[#FAF2F0] text-xs font-semibold px-4 py-2 rounded-full">
-        WhatsApp
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="https://instagram.com/quinsperfumes" target="_blank" rel="noopener"
+           class="bg-white border border-black/15 text-[#141414] text-xs font-semibold px-3 py-2 rounded-full">
+          Instagram
+        </a>
+        <a href="https://wa.me/2347034367246?text=Hello%20Quins%20Perfumes%2C%20I%20would%20like%20to%20make%20an%20inquiry."
+           target="_blank" rel="noopener"
+           class="bg-[#141414] text-[#FAF2F0] text-xs font-semibold px-3.5 py-2 rounded-full">
+          WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
@@ -57,17 +63,26 @@
       <button id="back-btn" type="button" class="text-xs font-semibold border border-black/20 bg-white px-4 py-2 rounded-full">
         ← Back to Catalogue
       </button>
-      <button id="copy-link-btn" type="button" class="text-xs font-medium underline text-neutral-700">
-        Copy Product Link
+      <button id="top-share-btn" type="button" class="text-xs font-semibold border border-black/20 bg-white px-4 py-2 rounded-full">
+        Share Product
       </button>
     </div>
     <div id="product-detail" class="bg-white rounded-3xl border border-black/10 overflow-hidden shadow-sm"></div>
   </section>
 
   <!-- Footer -->
-  <footer class="mt-12 border-t border-black/10 py-6 text-center text-xs text-neutral-500 space-y-1">
+  <footer class="mt-12 border-t border-black/10 py-6 text-center text-xs text-neutral-500 space-y-2">
     <p class="font-semibold text-[#141414] tracking-widest">QUINS PERFUMES</p>
     <p>Authentic Fragrances • Fast WhatsApp Ordering</p>
+    <div class="flex items-center justify-center gap-4 pt-1 font-medium text-[#141414]">
+      <a href="https://instagram.com/quinsperfumes" target="_blank" rel="noopener" class="underline">
+        Instagram: @quinsperfumes
+      </a>
+      <span>•</span>
+      <a href="https://wa.me/2347034367246" target="_blank" rel="noopener" class="underline">
+        WhatsApp
+      </a>
+    </div>
   </footer>
 
   <script type="module">
@@ -97,11 +112,11 @@
     const productGrid = document.getElementById("product-grid");
     const productDetail = document.getElementById("product-detail");
     const searchInput = document.getElementById("search-input");
-    const copyLinkBtn = document.getElementById("copy-link-btn");
+    const topShareBtn = document.getElementById("top-share-btn");
 
     let allProducts = [];
     let activeCat = "all";
-    let currentProductId = null;
+    let currentProduct = null;
 
     const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const isPendingPrice = p => !p || /pending|wholesale|verif|tbd/i.test(p);
@@ -113,6 +128,31 @@
         ? `Hello Quins Perfumes, I would like to ask for the current price and availability of ${details}.`
         : `Hello Quins Perfumes, I would like to order ${details} (${item.price}).`;
       return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function shareCurrentProduct(btn) {
+      if (!currentProduct) return;
+      const url = window.location.href;
+      const pending = isPendingPrice(currentProduct.price);
+      const text = `Check out ${currentProduct.name}${!pending ? ` (${currentProduct.price})` : ""} on Quins Perfumes:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${currentProduct.name} — Quins Perfumes`, text, url });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(url);
+        const old = btn.textContent;
+        btn.textContent = "Link Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      } catch {
+        prompt("Copy this product link to share:", url);
+      }
     }
 
     function renderGrid() {
@@ -164,7 +204,7 @@
     function openProduct(id, pushState = true) {
       const p = allProducts.find(x => x.id === id);
       if (!p) return closeProduct(false);
-      currentProductId = id;
+      currentProduct = p;
       const pending = isPendingPrice(p.price);
       const hasNotes = p.topNotes || p.middleNotes || p.baseNotes;
 
@@ -201,13 +241,20 @@
               ` : (p.notes ? `<p class="text-xs text-neutral-600 bg-[#FAF2F0] rounded-2xl p-3.5 border border-black/10">${esc(p.notes)}</p>` : "")}
             </div>
 
-            <a href="${waLink(p)}" target="_blank" rel="noopener"
-               class="block w-full text-center bg-[#141414] text-[#FAF2F0] py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition">
-              ${pending ? "Ask Price on WhatsApp" : "Order on WhatsApp"}
-            </a>
+            <div class="space-y-2.5">
+              <a href="${waLink(p)}" target="_blank" rel="noopener"
+                 class="block w-full text-center bg-[#141414] text-[#FAF2F0] py-3 rounded-full text-sm font-semibold hover:bg-neutral-800 transition">
+                ${pending ? "Ask Price on WhatsApp" : "Order on WhatsApp"}
+              </a>
+              <button id="detail-share-btn" type="button"
+                      class="w-full text-center bg-white border border-black/20 text-[#141414] py-2.5 rounded-full text-sm font-semibold hover:bg-neutral-50 transition">
+                Share Product
+              </button>
+            </div>
           </div>
         </div>`;
 
+      document.getElementById("detail-share-btn").addEventListener("click", (e) => shareCurrentProduct(e.currentTarget));
       catalogView.classList.add("hidden");
       productView.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -215,7 +262,7 @@
     }
 
     function closeProduct(pushState = true) {
-      currentProductId = null;
+      currentProduct = null;
       productView.classList.add("hidden");
       catalogView.classList.remove("hidden");
       if (pushState) history.pushState({}, "", window.location.pathname);
@@ -223,17 +270,8 @@
 
     document.getElementById("back-btn").addEventListener("click", () => closeProduct(true));
     document.getElementById("brand-home").addEventListener("click", () => closeProduct(true));
+    topShareBtn.addEventListener("click", () => shareCurrentProduct(topShareBtn));
     searchInput.addEventListener("input", renderGrid);
-
-    copyLinkBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        copyLinkBtn.textContent = "Link Copied!";
-        setTimeout(() => { copyLinkBtn.textContent = "Copy Product Link"; }, 1500);
-      } catch {
-        alert("Copy the link from your browser address bar.");
-      }
-    });
 
     document.querySelectorAll(".cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -257,7 +295,7 @@
     onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
       allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderGrid();
-      const pid = new URLSearchParams(window.location.search).get("product") || currentProductId;
+      const pid = new URLSearchParams(window.location.search).get("product") || currentProduct?.id;
       if (pid) openProduct(pid, false);
     });
   </script>
